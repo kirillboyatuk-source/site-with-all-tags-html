@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Музей всех тегов HTML</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #12161f; color: #e8eef7; max-width: 820px; margin: 20px auto; padding: 15px; line-height: 1.5; }
+    section { background: #1c2230; border: 1px solid #303a52; border-radius: 10px; padding: 15px; margin-bottom: 16px; }
+    h1, h2 { color: #5ce1e6; margin-top: 0; }
+    kbd { background: #2c354d; border: 1px solid #4d5b80; border-radius: 4px; padding: 2px 6px; font-family: monospace; }
+    button { background: #5ce1e6; color: #111; border: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    button:hover { background: #89f0f4; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #3c4866; padding: 6px 10px; text-align: left; }
+    marquee { background: #252d40; padding: 6px; border-radius: 6px; color: #ffd166; font-weight: bold; }
+    canvas { background: #0d1017; border: 1px solid #4d5b80; border-radius: 6px; display: block; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <h1>🏛️ Великий стенд всех тегов HTML</h1>
+  <marquee behavior="scroll" direction="left">Добро пожаловать на страницу, где собраны почти все главные теги HTML сразу!</marquee>
+
+  <section>
+    <h2>1. Текст и форматирование</h2>
+    <p>Обычный абзац <code>&lt;p&gt;</code>, <b>жирный &lt;b&gt;</b>, <i>курсив &lt;i&gt;</i>, <u>подчёркнутый &lt;u&gt;</u>, <s>зачёркнутый &lt;s&gt;</s>, <mark>выделенный маркером &lt;mark&gt;</mark>.</p>
+    <p>Формулы: H<sub>2</sub>O (тег <code>&lt;sub&gt;</code>) и E = mc<sup>2</sup> (тег <code>&lt;sup&gt;</code>). Клавиши: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>.</p>
+    <blockquote>Это цитата в теге <code>&lt;blockquote&gt;</code> — для умных мыслей.</blockquote>
+  </section>
+
+  <section>
+    <h2>2. Кнопки, ползунки и штуки ввода</h2>
+    <p>
+      <button onclick="alert('Кнопка <button> сработала!')">Нажми меня (&lt;button&gt;)</button>
+      <input type="text" placeholder="Поле текста <input>">
+      <input type="color" value="#5ce1e6" title="Выбор цвета">
+      <input type="date" title="Календарь">
+    </p>
+    <p>
+      Ползунок <code>&lt;range&gt;</code>: <input type="range" min="0" max="100" value="70">
+      | Список <code>&lt;select&gt;</code>:
+      <select>
+        <option>Гитара Hohner</option>
+        <option>Yamaha F310</option>
+        <option>Python 3.12</option>
+      </select>
+    </p>
+    <p>
+      <label><input type="checkbox" checked> Чекбокс <code>&lt;checkbox&gt;</code></label>
+      <label><input type="radio" name="r" checked> Радио 1</label>
+      <label><input type="radio" name="r"> Радио 2</label>
+    </p>
+  </section>
+
+  <section>
+    <h2>3. Шкалы, таблицы и спойлеры</h2>
+    <p>Загрузка <code>&lt;progress&gt;</code>: <progress value="75" max="100"></progress> | Уровень <code>&lt;meter&gt;</code>: <meter value="0.85"></meter></p>
+    <details>
+      <summary>Нажми сюда — это спойлер <code>&lt;details&gt;</code>!</summary>
+      <p>Секретный текст внутри спойлера без единой строчки JavaScript!</p>
+    </details>
+    <table>
+      <tr><th>Тег</th><th>Зачем нужен</th></tr>
+      <tr><td><code>&lt;table&gt;</code></td><td>Рисует аккуратную таблицу</td></tr>
+      <tr><td><code>&lt;ul&gt; / &lt;ol&gt;</code></td><td>Создаёт списки с точками или цифрами</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>4. Графика: векторный &lt;svg&gt; и живой &lt;canvas&gt;</h2>
+    <p>Векторный смайлик на теге <code>&lt;svg&gt;</code> (рисуется прямо текстом):</p>
+    <svg width="90" height="90" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" fill="#ffd166" stroke="#111" stroke-width="4"/>
+      <circle cx="35" cy="40" r="6" fill="#111"/>
+      <circle cx="65" cy="40" r="6" fill="#111"/>
+      <path d="M 30 62 Q 50 80 70 62" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <p>Анимированный квадрат на холсте <code>&lt;canvas&gt;</code>:</p>
+    <canvas id="c" width="320" height="80"></canvas>
+  </section>
+
+  <script>
+    const ctx = document.getElementById('c').getContext('2d');
+    let x = 10, vx = 3;
+    function loop() {
+      ctx.clearRect(0, 0, 320, 80);
+      ctx.fillStyle = '#5ce1e6';
+      ctx.fillRect(x, 20, 40, 40);
+      x += vx;
+      if (x <= 0 || x >= 280) vx = -vx;
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
